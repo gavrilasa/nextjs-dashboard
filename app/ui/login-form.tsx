@@ -11,6 +11,7 @@ import { Button } from "./button";
 import { useActionState } from "react";
 import { authenticate } from "@/app/lib/actions";
 import { useSearchParams } from "next/navigation";
+import posthog from "posthog-js";
 
 export default function LoginForm() {
 	const searchParams = useSearchParams();
@@ -68,7 +69,11 @@ export default function LoginForm() {
 					</div>
 				</div>
 				<input type="hidden" name="redirectTo" value={callbackUrl} />
-				<Button className="w-full mt-4" aria-disabled={isPending}>
+				<Button
+					className="w-full mt-4"
+					aria-disabled={isPending}
+					onClick={() => posthog.capture("login_test_posthog")}
+				>
 					Log in <ArrowRightIcon className="w-5 h-5 ml-auto text-gray-50" />
 				</Button>
 				<div
